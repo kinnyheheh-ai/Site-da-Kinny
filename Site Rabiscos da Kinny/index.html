@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rabiscos da Kinny | Ilustração Digital</title>
+    <meta name="description" content="Portfólio de arte digital fofo e acolhedor. OCs, Fanarts e Ilustrações.">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/buttons.css"> <!-- Opcional se já estiver no global -->
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="js/translations.js"></script>
+</head>
+
+<body>
+
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                ✏️ Rabiscos da Kinny
+            </a>
+            <div class="mobile-menu-btn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="terms.html">Termos</a></li>
+                <li><a href="commissions.html">Encomendas</a></li>
+                <li><a href="client.html" style="color:var(--color-primary-dark)">🔐 Área do Cliente</a></li>
+                <li><a href="vip.html" style="color: #FFD700; font-weight: bold;">👑 VIP</a></li>
+                <li class="lang-nav">
+                    <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')" title="Português">🇧🇷</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">🇺🇸</button>
+                    <button class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español">🇪🇸</button>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="btn-theme-toggle" aria-label="Alternar Tema">
+                        🌙
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Bem-vindo ao meu cantinho criativo! ✨</h1>
+                <p>Aqui você encontra desenhos digitais, OCs e fanarts feitos com muito carinho. Explore meu universo de
+                    cores pastéis e dragõezinhos!</p>
+
+                <div class="hero-buttons">
+                    <a href="portfolio.html" class="btn btn-primary">Ver Portfólio</a>
+                    <a href="commissions.html" class="btn btn-secondary">Pedir Orçamento</a>
+                </div>
+            </div>
+
+            <!-- Robô Decorativo Central -->
+            <div class="welcome-robot">
+                <!-- Substituindo placeholder simples por algo mais fofo via CSS ou Img -->
+                <div class="robot-avatar-large">
+                    💛
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que você encontra aqui -->
+    <section class="section-features">
+        <div class="container">
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Fanarts</h3>
+                    <p>Homenagens aos meus personagens favoritos de animes e jogos.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🐲</div>
+                    <h3>Original Characters</h3>
+                    <p>Personagens únicos criados do zero com histórias mágicas.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📝</div>
+                    <h3>Sketches</h3>
+                    <p>Rascunhos e estudos do meu processo criativo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <!-- Links placeholder -->
+                <a href="#">Instagram</a> | <a href="#">Twitter</a> | <a href="#">Carrd</a>
+            </div>
+            <p>&copy; 2026 Rabiscos da Kinny. Todos os direitos reservados.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px;">✨ Feito com carinho ✨</p>
+        </div>
+    </footer>
+
+    <!-- Robô Guia (Fixo) -->
+    <div class="robot-container" id="robot-guide-placeholder">
+        <!-- Antigo container do robô (Removido no Refactor) -->
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/robots.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+
+</html>

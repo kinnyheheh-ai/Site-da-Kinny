@@ -1,0 +1,55 @@
+:root {
+    /* Paleta de Cores - Tons Fofos e Pastéis - Tema Claro (Padrão) */
+    --color-bg: #F8F9FA;
+    /* Cinza bem claro conforme pedido */
+    --color-text: #4A4A4A;
+    --color-text-light: #7A7A7A;
+    --color-card-bg: #FFFFFF;
+    /* Para cartões/elementos brancos sobre o fundo cinza */
+
+    /* Cores Principais */
+    --color-primary: #FFB7B2;
+    /* Rosa Claro */
+    --color-secondary: #A2E1DB;
+    /* Azul Claro */
+    --color-accent: #FFF4BD;
+    /* Amarelo Claro */
+
+    /* Variações mais escuras para hover/borda */
+    --color-primary-dark: #FF9E99;
+    --color-secondary-dark: #8AD3CD;
+
+    /* Layout e Espaçamento */
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --spacing-xl: 64px;
+
+    /* Tipografia */
+    --font-main: 'Nunito', sans-serif;
+
+    /* Sombras */
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 8px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Tema Escuro */
+[data-theme="dark"] {
+    --color-bg: #1A1A1A;
+    --color-text: #E0E0E0;
+    --color-text-light: #A0A0A0;
+    --color-card-bg: #2D2D2D;
+
+    /* Ajuste de cores principais para contraste no escuro */
+    --color-primary: #ffc4c0;
+    --color-secondary: #b5ebe6;
+    --color-accent: #4A4010;
+    /* Amarelo fica ruim em fundo escuro, usando versão escura ou mudando uso */
+
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 8px 12px rgba(0, 0, 0, 0.5);
+}

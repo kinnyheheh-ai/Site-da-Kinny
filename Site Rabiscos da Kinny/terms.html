@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termos de Uso | Rabiscos da Kinny</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="js/translations.js"></script>
+    <style>
+        .terms-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .terms-section {
+            margin-bottom: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .terms-section h2 {
+            color: var(--color-primary-dark);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 10px;
+        }
+
+        .do-dont-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .do-box,
+        .dont-box {
+            padding: 15px;
+            border-radius: var(--border-radius-md);
+        }
+
+        .do-box {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .dont-box {
+            background: rgba(244, 67, 54, 0.1);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+        }
+
+        .rule-item:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 600px) {
+            .do-dont-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="">
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">✏️ Rabiscos da Kinny</a>
+            <div class="mobile-menu-btn" aria-label="Menu"><span></span><span></span><span></span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="terms.html" class="active">Termos</a></li>
+                <li><a href="commissions.html">Encomendas</a></li>
+                <li><a href="client.html" style="color:var(--color-primary-dark)">🔐 Área do Cliente</a></li>
+                <li><a href="vip.html" style="color: #FFD700; font-weight: bold;">👑 VIP</a></li>
+                <li class="lang-nav">
+                    <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')" title="Português">🇧🇷</button>
+                    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">🇺🇸</button>
+                    <button class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español">🇪🇸</button>
+                </li>
+                <li>
+                    <button id="theme-toggle" class="btn-theme-toggle" aria-label="Alternar Tema">
+                        🌙
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="terms-container">
+        <div class="terms-section">
+            <h2>O que eu desenho?</h2>
+            <div class="do-dont-grid">
+                <div class="do-box">
+                    <h3 style="color: #2e7d32; margin-bottom: 10px;">✅ Eu Faço (Do's)</h3>
+                    <ul class="terms-list" id="list-dos">
+                        <!-- JS Load -->
+                    </ul>
+                </div>
+                <div class="dont-box">
+                    <h3 style="color: #c62828; margin-bottom: 10px;">❌ Não Faço (Dont's)</h3>
+                    <ul class="terms-list" id="list-donts">
+                        <!-- JS Load -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="terms-section">
+            <h2>Prazos e Pagamento</h2>
+            <ul class="terms-list" id="list-payment">
+                <!-- JS Load -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Robô Guia -->
+    <div class="robot-container" id="robot-guide">
+        <div class="robot-bubble" id="robot-bubble"><span id="robot-message">Leia com atenção!</span></div>
+        <div class="robot-avatar">🤖</div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/robots.js"></script>
+    <script src="js/chat.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = DataManager.getData();
+            if (!data.terms) return; // Se não tiver termos, usa o estático ou fica vazio (mas data.js já tem default)
+
+            const renderList = (id, items) => {
+                const el = document.getElementById(id);
+                if (el && items) {
+                    el.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+                }
+            };
+
+            renderList('list-dos', data.terms.dos);
+            renderList('list-donts', data.terms.donts);
+            renderList('list-payment', data.terms.payment);
+        });
+    </script>
+</body>
+
+</html>

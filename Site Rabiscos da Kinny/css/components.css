@@ -1,0 +1,95 @@
+/* Componentes Reutilizáveis */
+
+/* Robô Assistente */
+.robot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.robot-bubble {
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 20px 20px 0 20px;
+    box-shadow: var(--shadow-hover);
+    margin-bottom: 10px;
+    max-width: 250px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+    border: 2px solid var(--color-primary);
+    font-size: 0.9rem;
+    color: var(--color-text);
+}
+
+.robot-bubble.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.robot-avatar {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: var(--shadow-soft);
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    /* Emojis como placeholder */
+    position: relative;
+    overflow: hidden;
+}
+
+.robot-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.robot-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Animação de Pulo */
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.bounce {
+    animation: bounce 0.5s ease;
+}
+
+/* Card Genérico */
+.card {
+    background: white;
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-secondary);
+}

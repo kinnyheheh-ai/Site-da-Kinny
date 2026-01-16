@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente | Rabiscos da Kinny</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="js/data.js"></script>
+    <script src="js/translations.js"></script>
+    <style>
+        body {
+            background: var(--color-bg);
+            min-height: 100vh;
+        }
+
+        .client-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .client-header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .client-box {
+            background: white;
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--color-primary);
+            margin-bottom: 20px;
+        }
+
+        .client-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        .visitor-link {
+            text-align: center;
+            margin-top: 15px;
+            color: #888;
+        }
+
+        .visitor-link a {
+            color: var(--color-primary-dark);
+            cursor: pointer;
+        }
+
+        /* VIP Section */
+        .vip-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .vip-section.active {
+            display: block;
+        }
+
+        .vip-header {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .robot-card {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .robot-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .robot-card .emoji {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+        .discord-btn {
+            background: #5865F2;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .discord-btn:hover {
+            background: #4752C4;
+        }
+
+        .download-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .extras-box {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Language Selector */
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #ddd;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            border-color: var(--color-primary);
+            transform: scale(1.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="client-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <a href="index.html" style="text-decoration: none; font-weight: bold; color: var(--color-primary-dark);"
+                data-i18n="backToHome">← Voltar para Home</a>
+
+            <!-- Language Selector -->
+            <div class="lang-selector-box" style="display: flex; gap: 5px;">
+                <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')" title="Português">🇧🇷</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">🇺🇸</button>
+                <button class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español">🇪🇸</button>
+            </div>
+        </div>
+
+        <button id="theme-toggle" class="btn-theme-toggle" aria-label="Alternar Tema"
+            style="position:fixed; top:20px; right:20px;">🌙</button>
+
+        <!-- LOGIN VIEW -->
+        <div id="login-view">
+            <div class="client-header">
+                <div style="font-size: 3rem;">🎁</div>
+                <h1 style="color: var(--color-primary-dark);" data-i18n="clientArea">Área do Cliente</h1>
+                <p data-i18n="enterCode">Digite seu código para acessar seu pedido e conteúdo VIP!</p>
+            </div>
+
+            <div class="client-box">
+                <input type="text" id="access-code" class="client-input" data-i18n="codePlaceholder"
+                    placeholder="CÓDIGO AQUI">
+                <button onclick="checkCode()" class="btn btn-primary btn-block" data-i18n="enterWithCode">🔑 Entrar com
+                    Código</button>
+                <p id="error-msg" style="color: #ff5252; display: none; margin-top: 15px; text-align: center;"
+                    data-i18n="codeNotFound">Código não encontrado!</p>
+
+                <div class="visitor-link">
+                    <p><span data-i18n="noCode">Não tem código?</span> <a onclick="enterAsVisitor()"
+                            data-i18n="enterAsVisitor">Entrar como Visitante</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIP / LOGGED VIEW -->
+        <div id="vip-view" class="vip-section">
+            <div class="vip-header">
+                <h2>⭐ Bem-vindo(a), <span id="client-name">Cliente</span>!</h2>
+                <p>Você tem acesso ao conteúdo exclusivo!</p>
+            </div>
+
+            <!-- Pedido -->
+            <div class="client-box" id="order-section" style="display: none;">
+                <h3>📦 Seu Pedido</h3>
+                <div style="margin: 20px 0;">
+                    <img id="preview-img" src=""
+                        style="max-width: 100%; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); display: none;">
+                    <div id="no-preview"
+                        style="background: #f9f9f9; padding: 20px; border-radius: 10px; color: #888; font-style: italic;">
+                        Clique para baixar seu arquivo.
+                    </div>
+                </div>
+                <a href="#" id="download-link" target="_blank" class="download-btn">⬇️ Baixar Arquivo</a>
+            </div>
+
+            <!-- Lore dos Robôs -->
+            <div class="client-box">
+                <h3>🤖 Conheça os Assistentes</h3>
+                <p style="color: #666; margin-bottom: 20px;">As histórias dos nossos robozinhos!</p>
+
+                <div class="robot-card" id="lore-yanyx">
+                    <h4><span class="emoji">🐉</span> Yanyx (Yan)</h4>
+                    <p id="lore-yanyx-text">Carregando...</p>
+                </div>
+
+                <div class="robot-card" id="lore-sebastian">
+                    <h4><span class="emoji">🎩</span> Sebastian</h4>
+                    <p id="lore-sebastian-text">Carregando...</p>
+                </div>
+
+                <div class="robot-card" id="lore-hunter">
+                    <h4><span class="emoji">👽</span> Hunter</h4>
+                    <p id="lore-hunter-text">Carregando...</p>
+                </div>
+            </div>
+
+            <!-- Discord -->
+            <div class="client-box" id="discord-section" style="display: none; text-align: center;">
+                <h3>💬 Discord Exclusivo</h3>
+                <p>Entre no nosso servidor para novidades e bastidores!</p>
+                <a href="#" id="discord-link" target="_blank" class="discord-btn">Entrar no Discord</a>
+            </div>
+
+            <!-- Extras -->
+            <div class="client-box" id="extras-section" style="display: none;">
+                <h3>📝 Conteúdo Extra</h3>
+                <div id="extras-content"></div>
+            </div>
+
+            <!-- VIP Premium Link -->
+            <div class="client-box"
+                style="text-align: center; background: linear-gradient(135deg, #FFD700, #FFA500); border: none;">
+                <h3 style="color: #1a1a2e; margin-bottom: 10px;">👑 Área VIP Premium</h3>
+                <p style="color: #1a1a2e; opacity: 0.8;">Acesse conteúdo ainda mais exclusivo!</p>
+                <a href="vip.html" class="btn"
+                    style="background: #1a1a2e; color: #FFD700; margin-top: 15px; font-weight: bold;">Entrar na Área
+                    VIP</a>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="logout()" class="btn btn-secondary">Sair</button>
+            </div>
+        </div>
+
+        <!-- VISITOR VIEW -->
+        <div id="visitor-view" class="vip-section">
+            <div class="client-header">
+                <h2>👋 Olá, Visitante!</h2>
+                <p>Explore o site à vontade. Para conteúdo exclusivo, faça login com seu código.</p>
+            </div>
+
+            <div class="client-box" style="text-align: center;">
+                <h3>🎨 Explore</h3>
+                <p>Veja nosso trabalho e entre em contato!</p>
+                <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
+                    <a href="portfolio.html" class="btn btn-primary">Ver Portfólio</a>
+                    <a href="commissions.html" class="btn btn-secondary">Encomendar</a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a onclick="showLogin()" style="color: var(--color-primary-dark); cursor: pointer;">Tenho um código de
+                    cliente</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentClient = null;
+
+        function checkCode() {
+            const code = document.getElementById('access-code').value.trim().toUpperCase();
+            const data = DataManager.getData();
+            const client = data.clients ? data.clients.find(c => c.code === code) : null;
+
+            if (client) {
+                currentClient = client;
+                document.getElementById('error-msg').style.display = 'none';
+                showVipArea(client, data.vipContent);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        function showVipArea(client, vipContent) {
+            document.getElementById('login-view').style.display = 'none';
+            document.getElementById('visitor-view').classList.remove('active');
+            document.getElementById('vip-view').classList.add('active');
+
+            // Client name
+            document.getElementById('client-name').textContent = client ? client.name : 'Visitante VIP';
+
+            // Order Section
+            if (client && client.link) {
+                document.getElementById('order-section').style.display = 'block';
+                document.getElementById('download-link').href = client.link;
+                if (client.link.match(/\.(jpeg|jpg|gif|png)$/i)) {
+                    document.getElementById('preview-img').src = client.link;
+                    document.getElementById('preview-img').style.display = 'block';
+                    document.getElementById('no-preview').style.display = 'none';
+                }
+            }
+
+            // Load VIP Content
+            if (vipContent) {
+                // Lore
+                if (vipContent.robots) {
+                    document.getElementById('lore-yanyx-text').textContent = vipContent.robots.yanyx?.lore || 'Sem informação.';
+                    document.getElementById('lore-sebastian-text').textContent = vipContent.robots.sebastian?.lore || 'Sem informação.';
+                    document.getElementById('lore-hunter-text').textContent = vipContent.robots.hunter?.lore || 'Sem informação.';
+                }
+
+                // Discord
+                if (vipContent.discordEnabled && vipContent.discordLink) {
+                    document.getElementById('discord-section').style.display = 'block';
+                    document.getElementById('discord-link').href = vipContent.discordLink;
+                }
+
+                // Extras
+                if (vipContent.extras) {
+                    document.getElementById('extras-section').style.display = 'block';
+                    document.getElementById('extras-content').textContent = vipContent.extras;
+                }
+            }
+        }
+
+        function enterAsVisitor() {
+            document.getElementById('login-view').style.display = 'none';
+            document.getElementById('vip-view').classList.remove('active');
+            document.getElementById('visitor-view').classList.add('active');
+        }
+
+        function showLogin() {
+            document.getElementById('visitor-view').classList.remove('active');
+            document.getElementById('login-view').style.display = 'block';
+        }
+
+        function logout() {
+            currentClient = null;
+            document.getElementById('vip-view').classList.remove('active');
+            document.getElementById('visitor-view').classList.remove('active');
+            document.getElementById('login-view').style.display = 'block';
+            document.getElementById('access-code').value = '';
+        }
+
+        // Theme Toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('theme-toggle');
+            const html = document.documentElement;
+
+            const saved = localStorage.getItem('theme');
+            const pref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            const initial = saved || pref;
+
+            html.setAttribute('data-theme', initial);
+            themeBtn.textContent = initial === 'dark' ? '☀️' : '🌙';
+
+            themeBtn.addEventListener('click', () => {
+                const current = html.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', next);
+                localStorage.setItem('theme', next);
+                themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+            });
+        });
+    </script>
+
+</body>
+
+</html>
