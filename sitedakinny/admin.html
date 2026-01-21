@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Super | Rabiscos da Kinny</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <script src="js/data.js"></script>
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .admin-nav {
+            background: #fff;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .admin-nav button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #777;
+            font-weight: bold;
+            padding-bottom: 5px;
+            border-bottom: 3px solid transparent;
+        }
+
+        .admin-nav button.active {
+            color: var(--color-primary);
+            border-bottom: 3px solid var(--color-primary);
+        }
+
+        .admin-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            margin: 100px auto;
+        }
+
+        .dashboard-view {
+            display: none;
+        }
+
+        .dashboard-view.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .admin-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .item-list {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .list-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: #fff;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .status-dot.online {
+            background: #4CAF50;
+            box-shadow: 0 0 8px #4CAF50;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #2196F3;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Inbox */
+        .msg-card {
+            border-bottom: 1px solid #eee;
+            padding: 15px;
+        }
+
+        .msg-card.admin-reply {
+            background-color: #f0f7ff;
+            text-align: right;
+        }
+
+        .msg-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Price Editor Grid */
+        .price-editor {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .price-box {
+            border: 1px solid #eee;
+            padding: 15px;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Login -->
+    <div id="login-view" class="login-box">
+        <h2>🔒 Área da Kinny</h2>
+        <div class="form-group">
+            <div class="password-container" style="position: relative;">
+                <input type="password" id="password-input" placeholder="Senha"
+                    style="width: 100%; padding-right: 40px;">
+                <span id="toggle-password" onclick="togglePasswordVisibility()"
+                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 1.2rem;">
+                    👁️
+                </span>
+            </div>
+        </div>
+        <button onclick="checkLogin()" class="btn btn-primary">Entrar</button>
+        <p id="login-error" style="color: red; margin-top: 10px; display: none;">Senha incorreta!</p>
+        <button onclick="resetInternalPassword()"
+            style="background: none; border: none; color: #888; text-decoration: underline; margin-top: 15px; cursor: pointer; font-size: 0.8rem;">
+            Esqueci a senha (Resetar para 'admin')
+        </button>
+    </div>
+
+    <!-- Login Script -->
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password-input');
+            const toggleIcon = document.getElementById('toggle-password');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = '🔒'; // Icon for hide (can be closed eye)
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = '👁️'; // Icon for show
+            }
+        }
+
+        function resetInternalPassword() {
+            const data = DataManager.getData();
+            const savedEmail = data.contact ? data.contact.email : "seuemail@exemplo.com";
+
+            // Prompt asks for email, pre-filled with the saved one for convenience
+            const userEmail = prompt("Para confirmar sua identidade, confirme o email cadastrado:", savedEmail);
+
+            if (userEmail && userEmail.trim().toLowerCase() === savedEmail.toLowerCase().trim()) {
+                if (confirm("Email correto! A senha será restaurada para o padrão: 'admin'. Confirmar?")) {
+                    if (!data.admin) data.admin = {};
+                    data.admin.password = "admin";
+                    DataManager.saveData(data);
+                    alert("Senha restaurada com sucesso! Nova senha: admin");
+                }
+            } else {
+                if (userEmail !== null) {
+                    alert("Email incorreto! A senha não foi alterada.");
+                }
+            }
+        }
+    </script>
+
+    <!-- Interface Admin -->
+    <div id="main-interface" style="display:none;">
+        <div class="admin-container" style="margin-bottom: 0; padding-bottom: 0;">
+            <div class="status-bar">
+                <div class="status-indicator">
+                    <div id="status-dot" class="status-dot"></div>
+                    <span id="status-text">Offline (Assistente Ativo)</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="online-toggle" onchange="toggleStatus()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <nav class="admin-nav">
+            <button onclick="switchTab('dashboard')" class="active" id="tab-dashboard">Geral</button>
+            <button onclick="switchTab('messages')" id="tab-messages">Mensagens</button>
+            <button onclick="switchTab('clients')" id="tab-clients">Clientes</button>
+            <button onclick="switchTab('prices')" id="tab-prices">Preços</button>
+            <button onclick="switchTab('vip')" id="tab-vip">⭐ VIP</button>
+            <button onclick="switchTab('reviews')" id="tab-reviews">💬 Avaliações</button>
+            <button onclick="switchTab('terms')" id="tab-terms">Termos</button>
+            <button onclick="logout()" style="color:red;">Sair</button>
+        </nav>
+
+        <!-- 1. GERAL / PORTFOLIO -->
+        <div id="view-dashboard" class="admin-container dashboard-view active">
+            <div class="admin-section">
+                <h3>📞 Contato</h3>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" id="contact-email" placeholder="Email" style="flex: 1; min-width: 150px;">
+                    <input type="text" id="contact-whatsapp" placeholder="WhatsApp" style="flex: 1; min-width: 150px;">
+                </div>
+                <div style="margin-top: 10px;">
+                    <label style="font-size: 0.9rem; color: #666;">🎵 Link do TikTok (para encomendas)</label>
+                    <input type="text" id="contact-tiktok" placeholder="https://tiktok.com/@seuusuario"
+                        style="width: 100%;">
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <h3>🎨 Portfólio</h3>
+                <div class="form-group">
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="text" id="new-img-title" placeholder="Título">
+                        <select id="new-img-category" style="width: 150px;">
+                            <option value="oc">OC</option>
+                            <option value="fanart">Fanart</option>
+                            <option value="sketch">Sketch</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <!-- Input de Arquivo em vez de Texto -->
+                        <input type="file" id="new-img-file" accept="image/*" style="padding: 5px;">
+                        <button onclick="addPortfolioItem()" class="btn btn-secondary">Adicionar</button>
+                    </div>
+                </div>
+                <div class="item-list" id="portfolio-list"></div>
+            </div>
+
+            <div class="admin-section">
+                <h3>🔐 Alterar Senha</h3>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="password" id="new-password" placeholder="Nova senha">
+                    <button onclick="changePassword()" class="btn btn-secondary">Alterar</button>
+                </div>
+                <p id="password-msg" style="color: green; display: none; margin-top: 10px;">Senha alterada!</p>
+            </div>
+
+            <button onclick="saveAll()" class="btn btn-primary" style="width: 100%;">💾 SALVAR TUDO</button>
+        </div>
+
+        <!-- 2. MENSAGENS -->
+        <div id="view-messages" class="admin-container dashboard-view">
+            <div class="admin-section">
+                <h3>💬 Inbox</h3>
+                <div class="item-list" id="messages-list"
+                    style="max-height: 400px; overflow-y: auto; margin-bottom: 15px;"></div>
+                <div class="form-group" style="display: flex; gap: 10px;">
+                    <input type="text" id="reply-input" placeholder="Responder..." onkeypress="handleReplyKey(event)">
+                    <button onclick="sendReply()" class="btn btn-primary">➤</button>
+                </div>
+                <button onclick="clearMessages()" class="btn btn-secondary"
+                    style="margin-top:15px; width:100%;background:#ff5252;color:white;">Limpar Conversas</button>
+            </div>
+        </div>
+
+        <!-- 3. CLIENTES / ENTREGAS -->
+        <div id="view-clients" class="admin-container dashboard-view">
+            <div class="admin-section">
+                <h3>🎁 Gerenciar Entregas</h3>
+                <p>Crie códigos para os clientes acessarem os desenhos.</p>
+                <div class="form-group" style="background:#f0f8ff; padding: 15px; border-radius: 5px;">
+                    <label>Nova Entrega</label>
+                    <input type="text" id="client-name" placeholder="Nome do Cliente (ex: João)"
+                        style="margin-bottom: 5px;">
+                    <input type="text" id="client-code" placeholder="Código (ex: KI-555)" style="margin-bottom: 5px;">
+                    <input type="text" id="client-link" placeholder="Link do Desenho (Google Drive / Imgur)"
+                        style="margin-bottom: 10px;">
+                    <button onclick="addClient()" class="btn btn-primary">Criar Acesso</button>
+                </div>
+                <h4>Acessos Ativos</h4>
+                <div class="item-list" id="clients-list"></div>
+            </div>
+            <button onclick="saveAll()" class="btn btn-primary" style="width: 100%;">💾 SALVAR TUDO</button>
+        </div>
+
+        <!-- 4. PREÇOS -->
+        <div id="view-prices" class="admin-container dashboard-view">
+            <div class="admin-section">
+                <h3>💲 Tabela de Preços</h3>
+                <p>Edite os valores e descrições das Comissões.</p>
+                <div id="prices-editor" class="price-editor">
+                    <!-- JS Fills -->
+                </div>
+            </div>
+            <button onclick="saveAll()" class="btn btn-primary" style="width: 100%;">💾 SALVAR PREÇOS</button>
+        </div>
+
+        <!-- 5. VIP CONTENT -->
+        <div id="view-vip" class="admin-container dashboard-view">
+            <div class="admin-section">
+                <h3>⭐ Área VIP do Cliente</h3>
+                <p>Configure o conteúdo exclusivo que os clientes verão após fazer login.</p>
+
+                <div class="form-group"
+                    style="background:#f0fff0; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" id="vip-discord-enabled" onchange="toggleDiscord()">
+                        <strong>Habilitar Link do Discord</strong>
+                    </label>
+                    <input type="text" id="vip-discord-link" placeholder="https://discord.gg/seulinkaqui"
+                        style="margin-top: 10px;">
+                </div>
+
+                <h4>🐉 Lore dos Robôs</h4>
+                <p style="font-size: 0.9rem; color: #666;">Edite as histórias dos assistentes virtuais.</p>
+
+                <div class="form-group">
+                    <label>🐉 Yanyx (Yan)</label>
+                    <textarea id="vip-lore-yanyx" rows="3" placeholder="História do Yanyx..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>🎩 Sebastian</label>
+                    <textarea id="vip-lore-sebastian" rows="3" placeholder="História do Sebastian..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>👽 Hunter</label>
+                    <textarea id="vip-lore-hunter" rows="3" placeholder="História do Hunter..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>📝 Conteúdo Extra (opcional)</label>
+                    <textarea id="vip-extras" rows="4"
+                        placeholder="Qualquer conteúdo extra que queira mostrar aos clientes VIP..."></textarea>
+                </div>
+            </div>
+            <button onclick="saveAll()" class="btn btn-primary" style="width: 100%;">💾 SALVAR VIP</button>
+        </div>
+
+        <!-- 6. REVIEWS -->
+        <div id="view-reviews" class="admin-container dashboard-view">
+            <div class="admin-section">
+                <h3>💬 Avaliações dos Clientes</h3>
+                <p>Veja as avaliações e responda aos comentários.</p>
+                <div id="reviews-list" class="item-list">
+                    <!-- Reviews carregadas via JS -->
+                </div>
+                <p id="no-reviews" style="color: #888; text-align: center; padding: 20px;">Nenhuma avaliação ainda.</p>
+            </div>
+        </div>
+
+        <!-- 7. TERMOS -->
+        <div id="view-terms" class="admin-container dashboard-view">
+            <div class="admin-section">
+                <h3>📜 Regras e Termos</h3>
+                <div class="form-group">
+                    <label>✅ O que eu faço (Um por linha)</label>
+                    <textarea id="terms-dos" rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>❌ O que eu NÃO faço (Um por linha)</label>
+                    <textarea id="terms-donts" rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>💰 Pagamento e Prazos (Um por linha)</label>
+                    <textarea id="terms-payment" rows="5"></textarea>
+                </div>
+            </div>
+            <button onclick="saveAll()" class="btn btn-primary" style="width: 100%;">💾 SALVAR TERMOS</button>
+        </div>
+    </div>
+
+    <script>
+        let currentData = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            currentData = DataManager.getData();
+        });
+
+        // --- Login & Tabs --- //
+        function checkLogin() {
+            if (document.getElementById('password-input').value === currentData.admin.password) {
+                document.getElementById('login-view').style.display = 'none';
+                document.getElementById('main-interface').style.display = 'block';
+                loadAllData();
+                setInterval(() => {
+                    const newData = DataManager.getData();
+                    if (JSON.stringify(newData.messages) !== JSON.stringify(currentData.messages)) {
+                        currentData.messages = newData.messages;
+                        renderMessages();
+                    }
+                }, 3000);
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.dashboard-view').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-nav button').forEach(el => el.classList.remove('active'));
+            document.getElementById(`view-${tab}`).classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+        }
+
+        function loadAllData() {
+            // Geral
+            document.getElementById('contact-email').value = currentData.contact.email;
+            document.getElementById('contact-whatsapp').value = currentData.contact.whatsapp;
+            document.getElementById('contact-tiktok').value = currentData.contact.tiktok || '';
+            updateStatusUI();
+
+            renderPortfolioList();
+            renderMessages();
+            renderClientsList();
+            renderPricesEditor();
+            renderTermsEditor();
+            renderVipEditor();
+            renderReviews();
+        }
+
+        function saveAll() {
+            // Salvar Contato
+            currentData.contact.email = document.getElementById('contact-email').value;
+            currentData.contact.whatsapp = document.getElementById('contact-whatsapp').value;
+            currentData.contact.tiktok = document.getElementById('contact-tiktok').value;
+
+            // Salvar Termos
+            if (document.getElementById('terms-dos')) {
+                currentData.terms = {
+                    dos: document.getElementById('terms-dos').value.split('\\n').filter(l => l.trim()),
+                    donts: document.getElementById('terms-donts').value.split('\\n').filter(l => l.trim()),
+                    payment: document.getElementById('terms-payment').value.split('\\n').filter(l => l.trim())
+                };
+            }
+
+            // Salvar Preços (Coletar inputs)
+            const priceInputs = document.querySelectorAll('.price-input-val');
+            const descInputs = document.querySelectorAll('.price-input-desc');
+            const detailsInputs = document.querySelectorAll('.price-input-details');
+
+            priceInputs.forEach((input, idx) => {
+                if (currentData.commissions[idx]) {
+                    currentData.commissions[idx].price = input.value;
+                    currentData.commissions[idx].description = descInputs[idx].value;
+                    currentData.commissions[idx].details = detailsInputs[idx].value.split('\n').filter(l => l.trim());
+                }
+            });
+
+            // Salvar VIP
+            saveVipContent();
+
+            DataManager.saveData(currentData);
+            alert('Tudo salvo com sucesso!');
+        }
+
+        // --- VIP Editor --- //
+        function renderVipEditor() {
+            if (!currentData.vipContent) {
+                currentData.vipContent = {
+                    discordLink: "", discordEnabled: false,
+                    robots: {
+                        yanyx: { name: "Yanyx", emoji: "🐉", lore: "" },
+                        sebastian: { name: "Sebastian", emoji: "🎩", lore: "" },
+                        hunter: { name: "Hunter", emoji: "👽", lore: "" }
+                    },
+                    extras: ""
+                };
+            }
+            const vip = currentData.vipContent;
+            document.getElementById('vip-discord-enabled').checked = vip.discordEnabled || false;
+            document.getElementById('vip-discord-link').value = vip.discordLink || "";
+            document.getElementById('vip-lore-yanyx').value = vip.robots?.yanyx?.lore || "";
+            document.getElementById('vip-lore-sebastian').value = vip.robots?.sebastian?.lore || "";
+            document.getElementById('vip-lore-hunter').value = vip.robots?.hunter?.lore || "";
+            document.getElementById('vip-extras').value = vip.extras || "";
+        }
+
+        function saveVipContent() {
+            if (!currentData.vipContent) currentData.vipContent = {};
+            currentData.vipContent.discordEnabled = document.getElementById('vip-discord-enabled').checked;
+            currentData.vipContent.discordLink = document.getElementById('vip-discord-link').value;
+            if (!currentData.vipContent.robots) currentData.vipContent.robots = {};
+            currentData.vipContent.robots.yanyx = { name: "Yanyx (Yan)", emoji: "🐉", lore: document.getElementById('vip-lore-yanyx').value };
+            currentData.vipContent.robots.sebastian = { name: "Sebastian", emoji: "🎩", lore: document.getElementById('vip-lore-sebastian').value };
+            currentData.vipContent.robots.hunter = { name: "Hunter", emoji: "👽", lore: document.getElementById('vip-lore-hunter').value };
+            currentData.vipContent.extras = document.getElementById('vip-extras').value;
+        }
+
+        function toggleDiscord() {
+            // Visual feedback only, actual save happens on saveAll
+        }
+
+        // --- Status --- //
+        function updateStatusUI() {
+            const isOnline = currentData.admin.isOnline || false;
+            document.getElementById('online-toggle').checked = isOnline;
+            const text = document.getElementById('status-text');
+            const dot = document.getElementById('status-dot');
+            if (isOnline) { dot.classList.add('online'); text.textContent = "Online"; text.style.color = "green"; }
+            else { dot.classList.remove('online'); text.textContent = "Offline"; text.style.color = "#666"; }
+        }
+        function toggleStatus() {
+            currentData.admin.isOnline = document.getElementById('online-toggle').checked;
+            DataManager.saveData(currentData);
+            updateStatusUI();
+        }
+
+        // --- Portfolio --- //
+        function renderPortfolioList() {
+            const list = document.getElementById('portfolio-list');
+            list.innerHTML = '';
+            currentData.portfolio.forEach((item, index) => {
+                list.innerHTML += `<div class="list-item"><span>${item.title}</span><button onclick="removeItem('portfolio', ${index})" style="color:red;border:none;background:none;">X</button></div>`;
+            });
+        }
+        function addPortfolioItem() {
+            const title = document.getElementById('new-img-title').value;
+            const cat = document.getElementById('new-img-category').value;
+            const fileInput = document.getElementById('new-img-file');
+
+            if (title && fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const base64Url = e.target.result;
+                    currentData.portfolio.push({ id: Date.now(), title, category: cat, image: base64Url });
+                    renderPortfolioList();
+                    document.getElementById('new-img-title').value = '';
+                    fileInput.value = ''; // Limpar input
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                alert("Por favor, preencha o título e escolha uma imagem.");
+            }
+        }
+
+        // --- Clients --- //
+        function renderClientsList() {
+            const list = document.getElementById('clients-list');
+            list.innerHTML = '';
+            if (!currentData.clients) currentData.clients = [];
+            currentData.clients.forEach((c, index) => {
+                list.innerHTML += `<div class="list-item"><span><b>${c.code}</b> - ${c.name}</span><button onclick="removeItem('clients', ${index})" style="color:red;border:none;background:none;">X</button></div>`;
+            });
+        }
+        function addClient() {
+            const name = document.getElementById('client-name').value;
+            const code = document.getElementById('client-code').value.toUpperCase();
+            const link = document.getElementById('client-link').value;
+            if (name && code && link) {
+                if (!currentData.clients) currentData.clients = [];
+                currentData.clients.push({ name, code, link });
+                renderClientsList();
+                document.getElementById('client-name').value = '';
+                document.getElementById('client-code').value = '';
+            }
+        }
+
+        // --- Prices --- //
+        function renderPricesEditor() {
+            const container = document.getElementById('prices-editor');
+            container.innerHTML = '';
+            currentData.commissions.forEach((item, idx) => {
+                const detailsText = item.details ? item.details.join('\n') : '';
+                container.innerHTML += `
+                    <div class="price-box">
+                        <h4 style="margin-bottom:10px;">${item.title}</h4>
+                        
+                        <label style="font-size:0.8rem; font-weight:bold;">Preço:</label>
+                        <input type="text" class="price-input-val" value="${item.price}" placeholder="Ex: R$ 50" style="margin-bottom:10px;">
+                        
+                        <label style="font-size:0.8rem; font-weight:bold;">Descrição Curta:</label>
+                        <textarea class="price-input-desc" rows="2" style="margin-bottom:10px;">${item.description}</textarea>
+                        
+                        <label style="font-size:0.8rem; font-weight:bold;">Detalhes (Um por linha):</label>
+                        <textarea class="price-input-details" rows="3">${detailsText}</textarea>
+                    </div>
+                `;
+            });
+        }
+
+        // --- Terms --- //
+        function renderTermsEditor() {
+            if (!currentData.terms) return;
+            document.getElementById('terms-dos').value = currentData.terms.dos.join('\\n');
+            document.getElementById('terms-donts').value = currentData.terms.donts.join('\\n');
+            document.getElementById('terms-payment').value = currentData.terms.payment.join('\\n');
+        }
+
+        // --- Messages --- //
+        function renderMessages() {
+            const list = document.getElementById('messages-list');
+            list.innerHTML = '';
+            (currentData.messages || []).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)).forEach(msg => {
+                const isAdm = msg.sender === 'Kinny';
+                list.innerHTML += `<div class="msg-card ${isAdm ? 'admin-reply' : ''}"><small>${msg.sender}</small><div>${msg.text}</div></div>`;
+            });
+        }
+        function sendReply() {
+            const txt = document.getElementById('reply-input').value;
+            if (txt) {
+                if (!currentData.messages) currentData.messages = [];
+                currentData.messages.push({ id: Date.now(), sender: 'Kinny', text: txt, timestamp: new Date().toISOString() });
+                DataManager.saveData(currentData);
+                document.getElementById('reply-input').value = '';
+                renderMessages();
+            }
+        }
+        function handleReplyKey(e) { if (e.key === 'Enter') sendReply(); }
+
+        // --- Generic Utils --- //
+        function removeItem(type, idx) {
+            if (confirm('Tem certeza?')) {
+                currentData[type].splice(idx, 1);
+                if (type === 'portfolio') renderPortfolioList();
+                if (type === 'clients') renderClientsList();
+            }
+        }
+        function clearMessages() {
+            if (confirm('Apagar tudo?')) { currentData.messages = []; DataManager.saveData(currentData); renderMessages(); }
+        }
+
+        // --- Reviews --- //
+        function renderReviews() {
+            const container = document.getElementById('reviews-list');
+            const noReviews = document.getElementById('no-reviews');
+            const reviews = currentData.vipContent?.reviews || [];
+
+            if (reviews.length === 0) {
+                container.innerHTML = '';
+                noReviews.style.display = 'block';
+                return;
+            }
+
+            noReviews.style.display = 'none';
+            container.innerHTML = reviews.map((review, idx) => {
+                const stars = '⭐'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const date = new Date(review.date).toLocaleDateString('pt-BR');
+                const hasReply = review.reply && review.reply.trim();
+
+                return `
+                    <div class="item" style="padding: 15px; margin-bottom: 15px; background: #f9f9f9; border-radius: 10px; border-left: 4px solid ${review.rating >= 4 ? '#4CAF50' : review.rating >= 2 ? '#FFC107' : '#f44336'};">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <strong style="color: #333;">${review.clientName}</strong>
+                            <span style="color: #888; font-size: 0.85rem;">${date}</span>
+                        </div>
+                        <div style="font-size: 1.2rem; margin-bottom: 10px;">${stars}</div>
+                        ${review.comment ? `<p style="color: #555; margin-bottom: 10px; font-style: italic;">"${review.comment}"</p>` : ''}
+                        
+                        ${hasReply ? `
+                            <div style="background: #e8f5e9; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                                <strong style="color: #2e7d32;">💬 Sua resposta:</strong>
+                                <p style="margin: 5px 0 0; color: #333;">${review.reply}</p>
+                            </div>
+                        ` : `
+                            <div style="margin-top: 10px;">
+                                <input type="text" id="reply-${idx}" placeholder="Escreva uma resposta..." style="width: 70%; padding: 8px; border-radius: 5px; border: 1px solid #ddd;">
+                                <button onclick="replyToReview(${idx})" class="btn btn-secondary" style="padding: 8px 15px;">Responder</button>
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function replyToReview(idx) {
+            const replyInput = document.getElementById(`reply-${idx}`);
+            const replyText = replyInput.value.trim();
+
+            if (!replyText) {
+                alert('Digite uma resposta!');
+                return;
+            }
+
+            if (!currentData.vipContent.reviews[idx]) return;
+
+            currentData.vipContent.reviews[idx].reply = replyText;
+            DataManager.saveData(currentData);
+            renderReviews();
+        }
+
+        function changePassword() {
+            const newPass = document.getElementById('new-password').value;
+            if (newPass && newPass.length >= 3) {
+                currentData.admin.password = newPass;
+                DataManager.saveData(currentData);
+                document.getElementById('password-msg').style.display = 'block';
+                document.getElementById('new-password').value = '';
+                setTimeout(() => { document.getElementById('password-msg').style.display = 'none'; }, 3000);
+            } else {
+                alert('A senha deve ter pelo menos 3 caracteres.');
+            }
+        }
+        function logout() { location.reload(); }
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,129 @@
+/* Estilos da Home */
+.hero-section {
+    padding: 80px 0;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(255, 183, 178, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    position: relative;
+    border-radius: 0 0 50% 50% / 100px;
+    margin-bottom: 40px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-md);
+    font-weight: 800;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg);
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+.welcome-robot {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Novo Estilo de Robô Grande */
+.robot-avatar-large {
+    width: 200px;
+    height: 200px;
+    background-color: var(--color-bg);
+    border: 8px solid var(--color-secondary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    color: var(--color-text);
+    box-shadow: 0 10px 20px rgba(162, 225, 219, 0.4);
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+}
+
+.robot-avatar-large::after {
+    content: '❤️';
+    position: absolute;
+    top: -10px;
+    right: 0;
+    font-size: 2rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Seções Decorativas */
+.section-features {
+    padding: 60px 0;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.feature-item {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background: white;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s;
+    border: 2px solid transparent;
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-accent);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-md);
+    background: var(--color-accent);
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    color: var(--color-text);
+}
+
+.feature-item h3 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+}

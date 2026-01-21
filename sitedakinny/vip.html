@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área VIP | Rabiscos da Kinny</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="js/data.js"></script>
+    <script src="js/translations.js"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .vip-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .back-link {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* Login VIP */
+        .vip-login-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            margin: 80px auto;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .vip-login-box h1 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .vip-input {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .vip-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .vip-btn {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #1a1a2e;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .vip-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* VIP Content Area */
+        .vip-content {
+            display: none;
+            animation: fadeInUp 0.5s;
+        }
+
+        .vip-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .vip-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.1));
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .vip-header h1 {
+            color: #FFD700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .vip-header .crown {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Cards */
+        .vip-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .vip-section h2 {
+            color: #FFD700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vip-section h2 .icon {
+            font-size: 1.5rem;
+        }
+
+        /* Robot Cards */
+        .robot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .robot-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .robot-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .robot-card .emoji {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .robot-card h3 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .robot-card p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+
+
+        /* Extras */
+        .extras-content {
+            background: rgba(255, 248, 220, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        /* Download Section */
+        .download-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.1));
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 18px 50px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-block;
+            margin-top: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Logout */
+        .logout-section {
+            text-align: center;
+            margin-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Share Section */
+        .share-section {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.2), rgba(255, 105, 180, 0.1));
+            border: 1px solid rgba(255, 105, 180, 0.3);
+        }
+
+        .share-link-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .share-input {
+            flex: 1;
+            min-width: 200px;
+            max-width: 400px;
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 105, 180, 0.5);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-align: center;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+        }
+
+        /* Review Section */
+        .review-section {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 193, 7, 0.1));
+            border: 1px solid rgba(255, 193, 7, 0.3);
+        }
+
+        .stars-input {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .stars-input .star {
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            opacity: 0.4;
+        }
+
+        .stars-input .star:hover,
+        .stars-input .star.active {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+
+        .review-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 193, 7, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .review-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .review-btn {
+            background: linear-gradient(135deg, #FFC107, #FF9800);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .review-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.4);
+        }
+
+        .review-success {
+            color: #4CAF50;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="vip-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <a href="client.html" class="back-link" data-i18n="backToClient">← Voltar para Área do Cliente</a>
+
+            <!-- Language Selector -->
+            <div class="lang-selector-box" style="display: flex; gap: 5px;">
+                <button class="lang-btn" data-lang="pt" onclick="setLanguage('pt')" title="Português">🇧🇷</button>
+                <button class="lang-btn" data-lang="en" onclick="setLanguage('en')" title="English">🇺🇸</button>
+                <button class="lang-btn" data-lang="es" onclick="setLanguage('es')" title="Español">🇪🇸</button>
+            </div>
+        </div>
+
+        <!-- LOGIN VIP -->
+        <div id="vip-login" class="vip-login-box">
+            <div style="font-size: 4rem; margin-bottom: 10px;">👑</div>
+            <h1 data-i18n="vipExclusive">Área VIP Exclusiva</h1>
+            <p style="color: rgba(255,255,255,0.7);" data-i18n="confirmCode">Confirme seu código de cliente para acessar
+                o conteúdo exclusivo!</p>
+
+            <input type="text" id="vip-code" class="vip-input" data-i18n="yourCode" placeholder="SEU CÓDIGO">
+            <button onclick="verifyVip()" class="vip-btn" data-i18n="accessVip">🔓 Acessar Área VIP</button>
+
+            <p id="vip-error" class="error-msg" data-i18n="invalidCode">Código inválido! Verifique e tente novamente.
+            </p>
+        </div>
+
+        <!-- VIP CONTENT -->
+        <div id="vip-area" class="vip-content">
+            <div class="vip-header">
+                <span class="crown">👑</span>
+                <h1>Bem-vindo(a), <span id="vip-name">Cliente VIP</span>!</h1>
+                <p style="color: rgba(255,255,255,0.8);">Você tem acesso ao conteúdo mais exclusivo!</p>
+            </div>
+
+            <!-- Pedido -->
+            <div id="order-section" class="vip-section download-section" style="display: none;">
+                <h2><span class="icon">📦</span> Seu Pedido</h2>
+                <img id="preview-img" class="preview-img" src="" style="display: none;">
+                <p id="no-preview" style="color: rgba(255,255,255,0.7);">Seu arquivo está pronto para download!</p>
+                <a href="#" id="download-link" target="_blank" class="download-btn">⬇️ Baixar Arquivo Original</a>
+            </div>
+
+            <!-- Lore dos Robôs -->
+            <div class="vip-section">
+                <h2><span class="icon">🤖</span> Conheça os Assistentes</h2>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 20px;">As histórias secretas dos nossos
+                    robozinhos!</p>
+
+                <div class="robot-grid">
+                    <div class="robot-card">
+                        <span class="emoji">🐉</span>
+                        <h3>Yanyx (Yan)</h3>
+                        <p id="lore-yanyx">Carregando...</p>
+                    </div>
+
+                    <div class="robot-card">
+                        <span class="emoji">🎩</span>
+                        <h3>Sebastian</h3>
+                        <p id="lore-sebastian">Carregando...</p>
+                    </div>
+
+                    <div class="robot-card">
+                        <span class="emoji">👽</span>
+                        <h3>Hunter</h3>
+                        <p id="lore-hunter">Carregando...</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Extras -->
+            <div id="extras-area" class="vip-section" style="display: none;">
+                <h2><span class="icon">✨</span> Conteúdo Extra</h2>
+                <div id="extras-content" class="extras-content"></div>
+            </div>
+
+            <!-- Share Section -->
+            <div class="vip-section share-section">
+                <h2 style="justify-content: center;"><span class="icon">💝</span> Gostou? Compartilhe!</h2>
+                <p style="color: rgba(255,255,255,0.8);">Copie o link e recomende para seus amigos!</p>
+                <div class="share-link-box">
+                    <input type="text" id="share-link" class="share-input" value="https://rabiscosdakinny.com" readonly>
+                    <button onclick="copyLink()" class="copy-btn" id="copy-btn">📋 Copiar Link</button>
+                </div>
+            </div>
+
+            <!-- Review Section -->
+            <div class="vip-section review-section">
+                <h2 style="justify-content: center;"><span class="icon">⭐</span> Deixe sua Avaliação</h2>
+                <p style="color: rgba(255,255,255,0.8);">Sua opinião é muito importante para mim!</p>
+
+                <div class="stars-input" id="stars-container">
+                    <span class="star" onclick="setRating(1)" data-rating="1">⭐</span>
+                    <span class="star" onclick="setRating(2)" data-rating="2">⭐</span>
+                    <span class="star" onclick="setRating(3)" data-rating="3">⭐</span>
+                    <span class="star" onclick="setRating(4)" data-rating="4">⭐</span>
+                    <span class="star" onclick="setRating(5)" data-rating="5">⭐</span>
+                </div>
+                <p id="rating-text" style="color: #FFD700; margin: 10px 0;">Clique nas estrelas para avaliar</p>
+
+                <textarea id="review-comment" class="review-textarea"
+                    placeholder="Conte como foi sua experiência... (opcional)"></textarea>
+
+                <p id="review-warning" style="color: #ff6b6b; display: none; margin-top: 10px;">⚠️ Por favor, selecione
+                    de 1 a 5 estrelas antes de enviar!</p>
+                <button onclick="submitReview()" class="review-btn">💬 Enviar Avaliação</button>
+                <p id="review-success" class="review-success">✅ Avaliação enviada com sucesso! Obrigada! 💛</p>
+            </div>
+
+            <!-- Logout -->
+            <div class="logout-section">
+                <button onclick="logoutVip()" class="logout-btn">🚪 Sair da Área VIP</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentVipClient = null;
+
+        function verifyVip() {
+            const code = document.getElementById('vip-code').value.trim().toUpperCase();
+            const data = DataManager.getData();
+            const client = data.clients ? data.clients.find(c => c.code === code) : null;
+
+            if (client) {
+                currentVipClient = client;
+                document.getElementById('vip-error').style.display = 'none';
+                showVipContent(client, data.vipContent);
+            } else {
+                document.getElementById('vip-error').style.display = 'block';
+            }
+        }
+
+        function showVipContent(client, vipContent) {
+            document.getElementById('vip-login').style.display = 'none';
+            document.getElementById('vip-area').classList.add('active');
+
+            // Client name
+            document.getElementById('vip-name').textContent = client.name;
+
+            // Order Section
+            if (client.link) {
+                document.getElementById('order-section').style.display = 'block';
+                document.getElementById('download-link').href = client.link;
+                if (client.link.match(/\.(jpeg|jpg|gif|png)$/i)) {
+                    document.getElementById('preview-img').src = client.link;
+                    document.getElementById('preview-img').style.display = 'block';
+                    document.getElementById('no-preview').style.display = 'none';
+                }
+            }
+
+            // Load VIP Content
+            if (vipContent) {
+                // Lore
+                if (vipContent.robots) {
+                    document.getElementById('lore-yanyx').textContent = vipContent.robots.yanyx?.lore || 'História não disponível.';
+                    document.getElementById('lore-sebastian').textContent = vipContent.robots.sebastian?.lore || 'História não disponível.';
+                    document.getElementById('lore-hunter').textContent = vipContent.robots.hunter?.lore || 'História não disponível.';
+                }
+
+
+
+                // Extras
+                if (vipContent.extras) {
+                    document.getElementById('extras-area').style.display = 'block';
+                    document.getElementById('extras-content').textContent = vipContent.extras;
+                }
+            }
+        }
+
+        function logoutVip() {
+            currentVipClient = null;
+            document.getElementById('vip-area').classList.remove('active');
+            document.getElementById('vip-login').style.display = 'block';
+            document.getElementById('vip-code').value = '';
+        }
+
+        // Enter key support
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('vip-code').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') verifyVip();
+            });
+
+            // Set share link to current URL
+            document.getElementById('share-link').value = window.location.origin;
+
+            // Star rating interaction
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const rating = parseInt(star.dataset.rating);
+                    setRating(rating);
+                });
+            });
+        });
+
+        let selectedRating = 0;
+
+        function setRating(rating) {
+            selectedRating = rating;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+            // Update feedback text
+            const ratingTexts = ['', '😐 Ruim', '🙁 Regular', '😊 Bom', '😃 Muito Bom', '🤩 Excelente!'];
+            document.getElementById('rating-text').textContent = ratingTexts[rating] || 'Clique nas estrelas para avaliar';
+            document.getElementById('review-warning').style.display = 'none';
+        }
+
+        function copyLink() {
+            const linkInput = document.getElementById('share-link');
+            linkInput.select();
+            document.execCommand('copy');
+
+            const btn = document.getElementById('copy-btn');
+            btn.textContent = '✅ Copiado!';
+            setTimeout(() => {
+                btn.textContent = '📋 Copiar Link';
+            }, 2000);
+        }
+
+        function submitReview() {
+            if (selectedRating === 0) {
+                document.getElementById('review-warning').style.display = 'block';
+                return;
+            }
+
+            const comment = document.getElementById('review-comment').value.trim();
+            const data = DataManager.getData();
+
+            if (!data.vipContent) data.vipContent = {};
+            if (!data.vipContent.reviews) data.vipContent.reviews = [];
+
+            const review = {
+                id: Date.now(),
+                clientName: currentVipClient ? currentVipClient.name : 'Anônimo',
+                clientCode: currentVipClient ? currentVipClient.code : '',
+                rating: selectedRating,
+                comment: comment,
+                date: new Date().toISOString(),
+                reply: ''
+            };
+
+            data.vipContent.reviews.push(review);
+            DataManager.saveData(data);
+
+            // Show success message
+            document.getElementById('review-success').style.display = 'block';
+            document.getElementById('review-comment').value = '';
+            setRating(0);
+
+            setTimeout(() => {
+                document.getElementById('review-success').style.display = 'none';
+            }, 5000);
+        }
+    </script>
+
+</body>
+
+</html>
