@@ -256,12 +256,7 @@
                 </div>
             </div>
 
-            <!-- Discord -->
-            <div class="client-box" id="discord-section" style="display: none; text-align: center;">
-                <h3>💬 Discord Exclusivo</h3>
-                <p>Entre no nosso servidor para novidades e bastidores!</p>
-                <a href="#" id="discord-link" target="_blank" class="discord-btn">Entrar no Discord</a>
-            </div>
+
 
             <!-- Extras -->
             <div class="client-box" id="extras-section" style="display: none;">
@@ -352,11 +347,7 @@
                     document.getElementById('lore-hunter-text').textContent = vipContent.robots.hunter?.lore || 'Sem informação.';
                 }
 
-                // Discord
-                if (vipContent.discordEnabled && vipContent.discordLink) {
-                    document.getElementById('discord-section').style.display = 'block';
-                    document.getElementById('discord-link').href = vipContent.discordLink;
-                }
+
 
                 // Extras
                 if (vipContent.extras) {

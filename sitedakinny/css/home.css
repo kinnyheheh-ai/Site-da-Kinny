@@ -1,18 +1,65 @@
 /* Estilos da Home */
 .hero-section {
-    padding: 80px 0;
+    padding: 100px 0;
     text-align: center;
-    background: linear-gradient(180deg, rgba(255, 183, 178, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    background: transparent;
     position: relative;
-    border-radius: 0 0 50% 50% / 100px;
     margin-bottom: 40px;
+    overflow: hidden;
+}
+
+/* Floating Background Blobs */
+.hero-section::before,
+.hero-section::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: 0.3;
+    animation: float-blob 20s infinite alternate;
+}
+
+.hero-section::before {
+    background: var(--color-primary);
+    top: -100px;
+    left: -100px;
+}
+
+.hero-section::after {
+    background: var(--color-secondary);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+@keyframes float-blob {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
 }
 
 .hero-content h1 {
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 8vw, 4rem);
     color: var(--color-primary-dark);
     margin-bottom: var(--spacing-md);
     font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
 }
 
 .hero-content p {
@@ -36,19 +83,26 @@
 
 /* Novo Estilo de Robô Grande */
 .robot-avatar-large {
-    width: 200px;
-    height: 200px;
-    background-color: var(--color-bg);
-    border: 8px solid var(--color-secondary);
+    width: 220px;
+    height: 220px;
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 6rem;
+    font-size: 7rem;
     color: var(--color-text);
-    box-shadow: 0 10px 20px rgba(162, 225, 219, 0.4);
+    box-shadow: var(--shadow-medium);
     animation: float 4s ease-in-out infinite;
     position: relative;
+    transition: var(--transition-md);
+}
+
+.robot-avatar-large:hover {
+    box-shadow: 0 0 40px rgba(255, 183, 178, 0.4);
+    transform: scale(1.05);
 }
 
 .robot-avatar-large::after {
@@ -99,28 +153,32 @@
 .feature-item {
     text-align: center;
     padding: var(--spacing-lg);
-    background: white;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border-radius: var(--border-radius-md);
     box-shadow: var(--shadow-soft);
-    transition: transform 0.3s;
-    border: 2px solid transparent;
+    transition: var(--transition-md);
+    border: 1px solid var(--glass-border);
 }
 
 .feature-item:hover {
-    transform: translateY(-5px);
-    border-color: var(--color-accent);
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-primary);
 }
 
 .feature-icon {
     font-size: 3rem;
     margin-bottom: var(--spacing-md);
-    background: var(--color-accent);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
     width: 80px;
     height: 80px;
     line-height: 80px;
     border-radius: 50%;
     margin: 0 auto 15px;
-    color: var(--color-text);
+    color: white;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 .feature-item h3 {

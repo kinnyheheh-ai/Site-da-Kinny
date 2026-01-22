@@ -1,7 +1,7 @@
 // Dados Padrão (Factory Reset)
 const defaultData = {
     admin: {
-        password: "admin", // Senha padrão simples
+        password: "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918", // Hash SHA-256 de "admin"
         isOnline: false // Status de disponibilidade
     },
     contact: {

@@ -45,9 +45,11 @@ img {
     border-radius: var(--border-radius-lg);
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: var(--transition-md);
     border: none;
     font-size: 1rem;
+    position: relative;
+    overflow: hidden;
 }
 
 .btn-primary {
@@ -74,13 +76,20 @@ img {
 
 /* Layout Principal - Navbar */
 .navbar {
-    background-color: white;
-    /* ou transparente com blur */
-    padding: var(--spacing-md) 0;
+    background-color: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    padding: var(--spacing-sm) 0;
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: var(--shadow-soft);
+    transition: var(--transition-md);
+}
+
+.navbar.scrolled {
+    padding: 10px 0;
+    box-shadow: var(--shadow-medium);
 }
 
 .navbar .container {
@@ -104,14 +113,31 @@ img {
 }
 
 .nav-links a {
-    font-weight: 600;
-    border-bottom: 2px solid transparent;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: var(--transition-md);
+    transform: translateX(-50%);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
 }
 
 .nav-links a:hover,
 .nav-links a.active {
     color: var(--color-primary);
-    border-color: var(--color-primary);
 }
 
 /* Layout Principal - Footer */
@@ -165,6 +191,49 @@ img {
     transform: rotate(15deg) scale(1.1);
 }
 
-/* Decora��o de Drag�o */
+/* --- Scroll Reveal Animations --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-left.active,
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Misc Polish --- */
+section {
+    position: relative;
+    padding: var(--spacing-xl) 0;
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+    color: var(--color-primary-dark);
+}
+
 /* Decoração de Dragão - Refined */
 /* Decoração de Fundo Removida conforme solicitado */

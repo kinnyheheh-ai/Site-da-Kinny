@@ -12,17 +12,19 @@
 }
 
 .robot-bubble {
-    background-color: white;
+    background-color: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     padding: 15px 20px;
-    border-radius: 20px 20px 0 20px;
-    box-shadow: var(--shadow-hover);
+    border-radius: 20px 20px 2px 20px;
+    box-shadow: var(--shadow-medium);
     margin-bottom: 10px;
     max-width: 250px;
     opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.3s ease;
+    transform: translateY(10px) scale(0.95);
+    transition: var(--transition-md);
     pointer-events: none;
-    border: 2px solid var(--color-primary);
+    border: 1px solid var(--glass-border);
     font-size: 0.9rem;
     color: var(--color-text);
 }
@@ -80,16 +82,18 @@
 
 /* Card Genérico */
 .card {
-    background: white;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     border-radius: var(--border-radius-md);
     padding: var(--spacing-md);
     box-shadow: var(--shadow-soft);
-    transition: transform 0.3s ease;
-    border: 1px solid #f0f0f0;
+    transition: var(--transition-md);
+    border: 1px solid var(--glass-border);
 }
 
 .card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
     box-shadow: var(--shadow-hover);
     border-color: var(--color-secondary);
 }
